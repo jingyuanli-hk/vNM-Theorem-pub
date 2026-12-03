@@ -16,6 +16,18 @@ This formalization includes:
 - Proof of the main theorem
 - Examples and applications
 
+## Building
+
+The project uses Lean `v4.34.1` (see `lean-toolchain`) and a pinned Mathlib revision (see `lakefile.toml`). From the repository root:
+
+```
+lake exe cache get
+lake build
+lake env lean AxiomCheck.lean
+```
+
+The last command prints the axioms used by the main results. `vNM.vNM_theorem` (existence, in `vNM01/Theorem.lean`) and `vNM.utility_uniqueness` (uniqueness up to positive affine transformation, in `vNM01/Unique.lean`) depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Documentation
 
 The LaTeX documentation in the `tex/` directory provides detailed explanations of:
